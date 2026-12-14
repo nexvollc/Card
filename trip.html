@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trip mode · tagged QR codes</title>
+<style>
+  :root{--navy-0:#021628;--navy-1:#04223f;--navy-2:#0a3a66;--blue:#3a9ad9;--yellow:#ffe600;--sand:#f2d58a;--muted:#b9cbe0;--line:rgba(255,255,255,.16)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;
+    background:linear-gradient(160deg,var(--navy-2),var(--navy-1) 45%,var(--navy-0));display:flex;justify-content:center}
+  main{width:100%;max-width:460px;padding:28px 22px 40px}
+  h1{font-size:30px;line-height:1.1}
+  .lead{color:var(--muted);margin:8px 0 22px;font-size:15px;line-height:1.45}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input{width:100%;font:16px Arial,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:rgba(2,22,40,.6);color:#fff}
+  input:focus{outline:2px solid var(--yellow);outline-offset:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font:13px Arial,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:20px;padding:7px 12px;cursor:pointer}
+  .qr{margin-top:22px;background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;color:var(--navy-1)}
+  .qr img{width:100%;max-width:300px;height:auto;image-rendering:pixelated}
+  .qr .tag{font-weight:700;margin-top:8px;font-size:15px}
+  .qr .url{font-size:12px;color:#456;word-break:break-all;text-align:center;margin-top:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .btn{min-height:50px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:700 15px Arial,sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+  .btn.primary{background:var(--yellow);color:var(--navy-1);border-color:var(--yellow)}
+  h2{font-size:18px;margin:30px 0 8px}
+  ol{color:var(--muted);font-size:14px;line-height:1.5;padding-left:20px}
+  .note{font-size:12px;color:#7f97b3;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Trip mode</h1>
+  <p class="lead">Make a QR code for one trip, event or customer visit. Every scan of it is counted under that tag, so you can see which trips turn into meetings.</p>
+
+  <label for="tag">Tag name</label>
+  <input id="tag" placeholder="e.g. Charlotte visit Jan 2027" autocomplete="off">
+  <div class="chips" id="recent"></div>
+
+  <div class="qr">
+    <img id="img" alt="QR code for the tagged card link">
+    <div class="tag" id="tagOut"></div>
+    <div class="url" id="urlOut"></div>
+  </div>
+  <div class="row">
+    <a class="btn primary" id="dl" download>Download QR</a>
+    <button class="btn" id="copy" type="button">Copy link</button>
+  </div>
+
+  <h2>How the ROI is tracked</h2>
+  <ol>
+    <li>Scans and "Save contact" taps are counted automatically for each tag.</li>
+    <li>Contacts who share their details arrive by email marked "Met via" the tag.</li>
+    <li>Log meetings, opportunities and wins against the tag in the <a href="pipeline-log.csv" download style="color:var(--sand)">pipeline log</a>.</li>
+  </ol>
+  <p class="note">Tags you make are remembered on this device only.</p>
+</main>
+<script src="assets/qrcode.js"></script>
+<script>
+{
+  const base = location.origin + location.pathname.replace(/trip\.html$/, '');
+  const $ = id => document.getElementById(id);
+  const slug = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem('tripTags') || '[]'); } catch (e) {}
+
+  function render() {
+    const raw = $('tag').value.trim();
+    const s = slug(raw) || 'card';
+    const url = base + '?utm_source=' + encodeURIComponent(s);
+    const qr = qrcode(0, 'Q'); qr.addData(url); qr.make();
+    const data = qr.createDataURL(10, 4);
+    $('img').src = data;
+    $('tagOut').textContent = 'Tag: ' + s;
+    $('urlOut').textContent = url;
+    $('dl').href = data;
+    $('dl').download = 'QR ' + s + '.gif';
+    return { s, url };
+  }
+  function remember(s) {
+    if (!s || s === 'card') return;
+    recent = [s, ...recent.filter(x => x !== s)].slice(0, 8);
+    try { localStorage.setItem('tripTags', JSON.stringify(recent)); } catch (e) {}
+    drawRecent();
+  }
+  function drawRecent() {
+    $('recent').innerHTML = '';
+    recent.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', () => { $('tag').value = t; render(); });
+      $('recent').appendChild(b);
+    });
+  }
+  $('tag').addEventListener('input', render);
+  $('tag').addEventListener('change', () => remember(render().s));
+  $('dl').addEventListener('click', () => remember(render().s));
+  $('copy').addEventListener('click', () => {
+    const { s, url } = render(); remember(s);
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => { $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy link', 1500); })
+      .catch(() => prompt('Copy this link:', url));
+  });
+  drawRecent(); render();
+}
+</script>
+</body>
+</html>

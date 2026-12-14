@@ -107,6 +107,17 @@
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .row .btn{justify-content:center}
 
+
+  .exchange{margin-top:26px;padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+  .exchange h2{font-size:18px;margin-bottom:4px}
+  .exchange p.hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .exchange label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .exchange input,.exchange textarea{width:100%;font:16px Arial,sans-serif;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(2,22,40,.6);color:#fff}
+  .exchange input:focus,.exchange textarea:focus{outline:2px solid var(--yellow);outline-offset:1px}
+  .exchange .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:12px}
+  .exchange .consent input{width:20px;height:20px;flex:none;margin-top:1px}
+  .exchange .btn{margin-top:14px;justify-content:center}
+  .exchange .done{display:none;font-size:14px;margin-top:12px;color:var(--sand)}
   footer{margin-top:34px;font-size:12px;color:#7f97b3;display:flex;justify-content:space-between;align-items:center}
   footer button{background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
@@ -153,6 +164,20 @@
       </a>
     </nav>
 
+
+    <form class="exchange" id="xform" novalidate>
+      <h2>Share your details with me</h2>
+      <p class="hint">I'll follow up within 24 hours.</p>
+      <label for="xname">Name</label><input id="xname" name="name" autocomplete="name" required>
+      <label for="xco">Company</label><input id="xco" name="company" autocomplete="organization">
+      <label for="xemail">Email</label><input id="xemail" name="email" type="email" autocomplete="email" required>
+      <label for="xphone">Phone (optional)</label><input id="xphone" name="phone" type="tel" autocomplete="tel">
+      <label for="xnote">What should we talk about? (optional)</label><textarea id="xnote" name="note" rows="2"></textarea>
+      <label class="consent"><input type="checkbox" id="xok" required><span>I agree that Winston Fleming may contact me about this conversation. My details are sent by email and not shared.</span></label>
+      <button class="btn primary" type="submit">Send my details</button>
+      <p class="done" id="xdone">Thanks! Your email app has opened with your details. Tap Send to finish.</p>
+    </form>
+
     <footer>
       <span>Alten Technology</span>
       <button type="button" id="share" data-goatcounter-click="share" data-goatcounter-title="Share card">Share this card</button>
@@ -171,6 +196,25 @@
       if(navigator.share){navigator.share({title:'Winston Fleming · Alten Technology',url:url}).catch(function(){});}
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){show('Link copied')},function(){show(url)})}
       else{show(url)}
+    });
+  })();
+
+  // Two-way exchange: no server needed. Opens the visitor's email app addressed to Winston,
+  // with the source tag included so every lead can be attributed in the pipeline log.
+  (function(){
+    var f=document.getElementById('xform'); if(!f) return;
+    var src=(new URLSearchParams(location.search).get('utm_source')||'direct').slice(0,60);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var n=f.name.value.trim(), m=f.email.value.trim();
+      if(!n||!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||!document.getElementById('xok').checked){
+        alert('Please add your name, a valid email and tick the consent box.'); return;
+      }
+      var body=['Name: '+n,'Company: '+f.company.value.trim(),'Email: '+m,'Phone: '+f.phone.value.trim(),
+        'Topic: '+f.note.value.trim(),'','Met via: '+src,'Date: '+new Date().toLocaleDateString()].join('\n');
+      try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'exchange-'+src,title:'Contact exchange',event:true}); }catch(_){}
+      location.href='mailto:winston.fleming@alten.com?subject='+encodeURIComponent('New contact: '+n+(f.company.value?' ('+f.company.value.trim()+')':''))+'&body='+encodeURIComponent(body);
+      document.getElementById('xdone').style.display='block';
     });
   })();
 </script>
