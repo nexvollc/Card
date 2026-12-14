@@ -18,13 +18,12 @@
     --text:#ffffff; --muted:#b9cbe0; --line:rgba(255,255,255,.16);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
     font-family:Arial, "Helvetica Neue", Helvetica, sans-serif;
     color:var(--text);
     background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy-1) 45%,var(--navy-0) 100%);
-    min-height:100%;
-    display:flex;justify-content:center;
+    min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
   /* template's thin blue→sand accent bar on the left edge */
@@ -33,9 +32,9 @@
     background:linear-gradient(180deg,var(--navy-2) 0%,var(--blue) 45%,var(--sand) 100%);
   }
   .card{
-    position:relative;width:100%;max-width:460px;min-height:100vh;
+    position:relative;width:100%;max-width:460px;min-height:100vh;margin:0 auto;
     padding:28px 24px calc(28px + env(safe-area-inset-bottom)) 30px;
-    overflow:hidden;
+    overflow-x:hidden;overflow-x:clip;
   }
   .earth{
     position:absolute;top:-30px;right:-150px;width:440px;height:440px;
