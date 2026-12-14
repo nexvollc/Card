@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winston Fleming · Division Manager, Alten Technology</title>
+<meta name="claude:search" content="A mobile digital business card for Winston Fleming, Division Manager at Alten Technology. Visitors save the contact, call, email or connect on LinkedIn. Dark navy design with an earth backdrop, a round headshot and a spinning Alten logo, like a Popl or HiHello profile.">
+<meta name="description" content="Contact card for Winston Fleming, Division Manager at Alten Technology.">
+<meta name="theme-color" content="#04223f">
+<meta property="og:title" content="Winston Fleming · Alten Technology">
+<meta property="og:description" content="Division Manager. Tap to save my contact.">
+<meta property="og:image" content="assets/winston.jpg">
+<link rel="icon" href="assets/alten-logo.png">
+<style>
+  :root{
+    --navy-0:#021628; --navy-1:#04223f; --navy-2:#0a3a66;
+    --blue:#3a9ad9; --yellow:#ffe600; --sand:#f2d58a; --red:#e3202a;
+    --text:#ffffff; --muted:#b9cbe0; --line:rgba(255,255,255,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy-1) 45%,var(--navy-0) 100%);
+    min-height:100%;
+    display:flex;justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* template's thin blue→sand accent bar on the left edge */
+  body::before{
+    content:"";position:fixed;left:0;top:0;bottom:0;width:6px;z-index:3;
+    background:linear-gradient(180deg,var(--navy-2) 0%,var(--blue) 45%,var(--sand) 100%);
+  }
+  .card{
+    position:relative;width:100%;max-width:460px;min-height:100vh;
+    padding:28px 24px calc(28px + env(safe-area-inset-bottom)) 30px;
+    overflow:hidden;
+  }
+  .earth{
+    position:absolute;top:-30px;right:-150px;width:440px;height:440px;
+    background:url(assets/earth.jpg) center/cover no-repeat;
+    opacity:.85;z-index:0;
+    -webkit-mask-image:radial-gradient(circle at 60% 45%,#000 35%,transparent 72%);
+            mask-image:radial-gradient(circle at 60% 45%,#000 35%,transparent 72%);
+  }
+  .content{position:relative;z-index:1}
+
+  /* spinning logo */
+  .logo-stage{width:62px;height:100px;perspective:600px;margin-bottom:40px}
+  .logo{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    animation:spin 6s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  .logo img{
+    position:absolute;inset:0;width:100%;height:100%;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  }
+  .logo img.back{transform:rotateY(180deg)}
+  @keyframes spin{
+    0%,25%{transform:rotateY(0)}
+    75%,100%{transform:rotateY(360deg)}
+  }
+  @media (prefers-reduced-motion:reduce){.logo{animation:none}}
+
+  /* photo with the template's bracket motif */
+  .photo-wrap{position:relative;width:132px;height:132px;margin-bottom:22px}
+  .photo-wrap::before{
+    content:"";position:absolute;left:-12px;top:-12px;width:70px;height:156px;
+    border:3px solid #cfd8e3;border-right:none;opacity:.8;
+  }
+  .photo{
+    position:relative;width:132px;height:132px;border-radius:50%;
+    object-fit:cover;border:3px solid #fff;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);background:#fff;
+  }
+
+  h1{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.3px}
+  .title{
+    margin-top:8px;font-size:21px;font-weight:700;
+    background:linear-gradient(90deg,var(--blue) 0%,var(--blue) 30%,var(--sand) 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .company{margin-top:6px;font-size:15px;color:var(--muted);letter-spacing:.2px}
+
+  .actions{margin-top:30px;display:grid;gap:12px}
+  .btn{
+    display:flex;align-items:center;gap:14px;
+    min-height:56px;padding:0 18px;border-radius:12px;
+    text-decoration:none;color:var(--text);font-size:16px;font-weight:700;
+    border:1px solid var(--line);background:rgba(255,255,255,.06);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:transform .12s ease,background .12s ease;
+    cursor:pointer;font-family:inherit;width:100%;text-align:left;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:hover{background:rgba(255,255,255,.11)}
+  .btn svg{flex:none;width:22px;height:22px}
+  .btn .sub{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+  .btn.primary{
+    background:var(--yellow);color:var(--navy-1);border-color:var(--yellow);
+    justify-content:center;font-size:17px;
+  }
+  .btn.primary:hover{background:#fff04d}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row .btn{justify-content:center}
+
+  footer{margin-top:34px;font-size:12px;color:#7f97b3;display:flex;justify-content:space-between;align-items:center}
+  footer button{background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:#fff;color:var(--navy-1);padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;
+    opacity:0;transition:.25s;pointer-events:none;z-index:5}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="earth" aria-hidden="true"></div>
+  <div class="content">
+    <div class="logo-stage" aria-label="Alten" role="img">
+      <div class="logo">
+        <img src="assets/alten-logo.png" alt="">
+        <img class="back" src="assets/alten-logo.png" alt="">
+      </div>
+    </div>
+
+    <div class="photo-wrap">
+      <img class="photo" src="assets/winston.jpg" alt="Winston Fleming">
+    </div>
+
+    <h1>Winston Fleming</h1>
+    <p class="title">Division Manager</p>
+    <p class="company">Alten Technology</p>
+
+    <nav class="actions">
+      <a class="btn primary" href="winston-fleming.vcf" download="Winston Fleming.vcf" data-goatcounter-click="save-contact" data-goatcounter-title="Save contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Save contact
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/winstonfleming/" target="_blank" rel="noopener" data-goatcounter-click="linkedin" data-goatcounter-title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span>Connect on LinkedIn<span class="sub">linkedin.com/in/winstonfleming</span></span>
+      </a>
+      <a class="btn" href="tel:+13364104452" data-goatcounter-click="call" data-goatcounter-title="Call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>+1 336 410 4452<span class="sub">Work</span></span>
+      </a>
+      <a class="btn" href="mailto:winston.fleming@alten.com" data-goatcounter-click="email" data-goatcounter-title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>
+        <span>winston.fleming@alten.com<span class="sub">Work</span></span>
+      </a>
+    </nav>
+
+    <footer>
+      <span>Alten Technology</span>
+      <button type="button" id="share" data-goatcounter-click="share" data-goatcounter-title="Share card">Share this card</button>
+    </footer>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // Share: native share sheet where available, otherwise copy the link.
+  (function(){
+    var btn=document.getElementById('share'), toast=document.getElementById('toast');
+    function show(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
+    var url=location.origin+location.pathname; // share without the tracking tag
+    btn.addEventListener('click',function(){
+      if(navigator.share){navigator.share({title:'Winston Fleming · Alten Technology',url:url}).catch(function(){});}
+      else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){show('Link copied')},function(){show(url)})}
+      else{show(url)}
+    });
+  })();
+</script>
+<!-- GoatCounter: counts visits; ?utm_source=card|signature|slides shows up as the "Campaign"/referrer -->
+<script data-goatcounter="https://nexvo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
